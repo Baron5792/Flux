@@ -1,0 +1,14 @@
+.mobile-wrapper {
+    max-width: 450px; /* Standard mobile width */
+    margin: 0 auto;   /* Centers the "phone" on the screen */
+    min-height: 100vh;
+    background-color: #fff;
+    box-shadow: 0 0 20px rgba(0,0,0,0.1); /* Adds a nice "shadow" on desktop */
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Optional: Add a background color to the "void" space on desktop */
+body {
+    background-color: #f0f2f5; 
+}

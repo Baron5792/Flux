@@ -1,0 +1,60 @@
+:root {
+    --background: #80C181;
+}
+
+.preview-img {
+    position: relative;
+}
+
+.preview-img img {
+    height: 100vh;
+    width: 100%;
+}
+
+.preview-text-main-container {
+    position: absolute;
+    bottom: 0px;
+    width: 100%;
+    text-align: center;
+    background-color: white;
+    padding: 30px 0px;
+    border-top-left-radius: 60px;
+    border-top-right-radius: 60px;
+}
+
+.active {
+    display: inline-block;
+    height: 6px;
+    width: 20px;
+    background-color: var(--background);
+    border-radius: 4px;
+    transition: 0.7s ease-in-out;
+    text-decoration: none;
+}
+
+.inactive {
+    display: inline-block;
+    height: 6px;
+    width: 6px;
+    background-color: grey;
+    border-radius: 50%;
+    transition: 0.7s ease-in-out;
+    margin: 0px 2px;
+}
+
+.preview-content-container {
+    width: 70%;
+    margin: auto;
+}
+
+.preview-text-container p:first-child {
+    font-size: 22px;
+    font-family: sans-serif;
+    font-weight: bold;
+}
+
+.preview-text-container p:nth-child(2) {
+    font-family: sans-serif;
+    font-size: 13px;
+    color: grey;
+}
