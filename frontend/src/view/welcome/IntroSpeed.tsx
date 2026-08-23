@@ -1,6 +1,6 @@
 import { useEffect } from "react"
 import { NavLink } from "react-router";
-import { FluxButton } from "../../components/SubmitButton";
+import { FluxButton } from "../../components/ui/SubmitButton";
 import styles from '../../assets/css/Welcome.module.css'
 
 export const IntroSpeed = () => {

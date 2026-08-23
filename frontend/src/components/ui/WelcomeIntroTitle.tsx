@@ -1,4 +1,4 @@
-import styles from '../assets/css/WelcomeTitle.module.css';
+import styles from '../../assets/css/WelcomeTitle.module.css';
 
 interface WelcomePageProps {
     title: string;

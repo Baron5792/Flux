@@ -1,5 +1,5 @@
 import { Smartphone } from 'lucide-react';
-import styles from '../assets/css/MobileOnly.module.css';
+import styles from '../../assets/css/MobileOnly.module.css';
 import { NavLink } from 'react-router-dom';
 import QRCode from 'react-qr-code';
 

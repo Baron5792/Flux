@@ -1,7 +1,7 @@
 import { NavLink, Outlet, useNavigate } from "react-router";
-import PreviewImg from '../assets/images/preview-background/Lady on phone.jfif';
-import styles from '../assets/css/Welcome.module.css';
-import Cookies from "js-cookie";
+import PreviewImg from '../../assets/images/preview-background/Lady on phone.jfif';
+import styles from '../../assets/css/Welcome.module.css';
+// import Cookies from "js-cookie";
 
 const Welcome = () => {
     const NavTags = [
@@ -10,12 +10,12 @@ const Welcome = () => {
         { id: 'get-started', to: 'get-started' }
     ]
 
-    const navigate = useNavigate();
+    // const navigate = useNavigate();
     // check if cookie has been set for welcome completion, if so, redirect to login page
-    const welcomeCompleted = Cookies.get('flux_welcome_completed');
-    if (welcomeCompleted) {
-        navigate('/account/login');
-    }
+    // const welcomeCompleted = Cookies.get('flux_welcome_completed');
+    // if (welcomeCompleted) {
+    //     navigate('/account/login');
+    // }
     return (
         <>
             <div className={styles.welcomeContainer}>

@@ -1,17 +1,26 @@
 import { Send, Paperclip } from "lucide-react";
 import { useOutletContext } from "react-router";
 import { useEffect } from "react";
+import { useSearchParams } from "react-router";
 
 export const ChatWindow = () => {
-    const { setBackButton }: any = useOutletContext();
+    const { setBackButton, setChatParams, setData }: any = useOutletContext();
+    const [searchParams] = useSearchParams();
+    const userId = searchParams.get('user');
 
     useEffect(() => {
+        document.title = `Chat view - ${import.meta.env.VITE_APP_NAME}`;
+        setChatParams(true);
         setBackButton(true);
-        return () => setBackButton(false);
-    }, [setBackButton]);
+        return () => {
+            setBackButton(false);
+            setChatParams(false);
+            setData(null);
+        }
+    }, [setBackButton, setChatParams, userId, setData]);
 
     return (
-        <div className="d-flex flex-column" style={{ height: '82vh' }}>
+        <div className="d-flex flex-column" style={{ height: '80vh' }}>
             
             {/* 1. Message Area (Scrollable) */}
             <div className="flex-grow-1 overflow-y-auto px-3 py-4" style={{ scrollbarWidth: 'none' }}>

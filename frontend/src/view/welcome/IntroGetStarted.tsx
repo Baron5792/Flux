@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router';
 import styles from '../../assets/css/Welcome.module.css';
-import { FluxButton } from '../../components/SubmitButton';
+import { FluxButton } from '../../components/ui/SubmitButton';
 import Cookies from 'js-cookie';
 
 export const IntroGetStarted = () => {

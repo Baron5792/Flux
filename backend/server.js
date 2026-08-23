@@ -17,17 +17,13 @@ const corsOption = {
 
 app.use(cors(corsOption));
 
-app.use('/api/account', require('./controller/account.register'));
-app.use('/api/account', require('./controller/account.login'));
-app.use('/api/middleware', require('./controller/auth.user'));
-app.use('/api/verify', require('./controller/auth.verify-user-existence'));
-app.use('/api/send', require('./controller/auth.send-friend-request'));
-app.use('/api/fetch', require('./controller/auth.fetch-all-friend-request'));
-app.use('/api/accept', require('./controller/auth.accept-friend-request'));
+app.use('/api/auth', require('./routes/auth'));
+app.use('/api/friend', require('./routes/friendRouter'));
+app.use('/api/chat', require('./routes/chatRouter'));
 
 
 
 const PORT = process.env.NODE_PORT || 5000;
 app.listen(PORT, () => {
-    console.log(`Server is running on port ${PORT}`);
+    console.log(`SERVER RUNNING ON PORT ${PORT}`);
 })

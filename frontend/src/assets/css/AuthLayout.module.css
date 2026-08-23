@@ -3,12 +3,27 @@
     font-size: 22px;
 }
 
+.active {
+    text-decoration: unset !important;
+    color: black !important;
+}
+
 .active button {
-    color: black;
+    color: black !important;
+    border: unset !important;
+}
+
+.active button::focus {
+    border: unset !important;
 }
 
 .inactive button {
     color: grey;
+    text-decoration: unset !important;
+}
+
+.notification-bell::after {
+    display: none !important;
 }
 
 .new_button {

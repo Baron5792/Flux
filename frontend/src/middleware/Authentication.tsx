@@ -21,7 +21,7 @@ export const UserProvider = ({ children }: {children: ReactNode}) => {
     const navigate = useNavigate();
     const fetchUser = async() => {
         try {
-            const response = await fetch (`${import.meta.env.VITE_APP_API_URL}middleware/authentication`, {
+            const response = await fetch (`${import.meta.env.VITE_APP_API_URL}auth/middleware/authentication`, {
                 method: 'GET',
                 credentials: 'include',
                 headers: {

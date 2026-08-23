@@ -1,7 +1,7 @@
 import { LockKeyhole, Mail } from "lucide-react"
-import { Inputs } from "../../components/Inputs"
-import { WelcomePageTitle } from "../../components/WelcomeIntroTitle"
-import { FluxButton } from "../../components/SubmitButton"
+import { Inputs } from "../../components/ui/Inputs"
+import { WelcomePageTitle } from "../../components/ui/WelcomeIntroTitle"
+import { FluxButton } from "../../components/ui/SubmitButton"
 import { NavLink } from "react-router"
 import React, { useState, type ChangeEvent } from "react"
 import { toast } from "sonner"
@@ -37,7 +37,7 @@ export const Login = () => {
         }
 
         try {
-            const response = await fetch (`${import.meta.env.VITE_APP_API_URL}account/login`, {
+            const response = await fetch (`${import.meta.env.VITE_APP_API_URL}auth/login`, {
                 method: 'POST',
                 credentials: 'include',
                 body: JSON.stringify(formData),
@@ -58,8 +58,8 @@ export const Login = () => {
             window.location.href = "/auth/dashboard";
         }
 
-        catch (error) {
-            toast.error('Something went wrong', {id: toastId});
+        catch (error: any) {
+            toast.error(error.message, {id: toastId});
         }
     }
 

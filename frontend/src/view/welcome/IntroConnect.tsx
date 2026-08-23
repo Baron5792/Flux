@@ -1,5 +1,5 @@
 import styles from '../../assets/css/Welcome.module.css';
-import { FluxButton } from '../../components/SubmitButton';
+import { FluxButton } from '../../components/ui/SubmitButton';
 import { NavLink } from 'react-router';
 
 export const IntroConnect = () => {

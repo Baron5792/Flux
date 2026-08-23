@@ -2,10 +2,14 @@ import React, { useCallback, useEffect, useState } from "react";
 import { NewContactComponent } from "../../../common/NewContactComponent"
 import { User } from "lucide-react";
 import { Modal } from "react-bootstrap";
-import { Inputs } from "../../../components/Inputs";
+import { Inputs } from "../../../components/ui/Inputs";
 import { toast } from "sonner";
-import { FluxButton } from "../../../components/SubmitButton";
+import { FluxButton } from "../../../components/ui/SubmitButton";
 import Swal from "sweetalert2";
+import { useOutletContext } from "react-router";
+import { AcceptRequest } from "../../../services/Accept_Friend_Request";
+import { VerifyExistence } from "../../../services/Verify-Existence";
+import { AddNewUser } from "../../../services/add-new-user";
 
 interface addUserProps {
     add_user_input: string;
@@ -13,17 +17,25 @@ interface addUserProps {
 
 interface userDataProp {
     id: number;
-    fullname: string;
+    firstname: string;
+    lastname: string;
     avatar: string;
     email: string;
 }
 
+
 const NewContact = () => {
-    // function to approve request here
+    const { setBackButton }: any = useOutletContext();
+
+    /**
+     * function to approve request here
+     * @param id 
+     * @returns {Promise<Object>}
+     */
     const acceptRequest = async(id: number) => {
         if (!id) return;
         const swalAlert = await Swal.fire({
-            title: 'Are you sure',
+            title: 'Are you sure?',
             icon: 'warning',
             showCancelButton: true,
             cancelButtonColor: 'lightcoral',
@@ -33,15 +45,45 @@ const NewContact = () => {
         })
 
         if (swalAlert.isConfirmed) {
+            const toasterId = toast.loading('Processing...', {id: 'accept'});
             try {
-                const response = await fetch (`${import.meta.env.VITE_APP_API_URL}accept/friend-request`, {
+                const request = await AcceptRequest(id);
+                if (request.success === false) {
+                    toast.error(request.message || 'Something went wrong', {id: toasterId});
+                    return;
+                }
+                fetchRequest();
+            }
+
+            catch (error) {
+                toast.error('Something went wrong', {id: toasterId});
+            }
+        }
+    }   
+
+    const declineRequest = async(id: any) => {
+        if (!id) return;
+        const SwalAlert = await Swal.fire({
+            title: 'Are you sure?',
+            html: `<small style='color: red; font-size: 12px'>Request would be deleted!</small>`,
+            icon: 'warning',
+            showCancelButton: true,
+            cancelButtonColor: 'lightcoral',
+            cancelButtonText: 'Cancel',
+            confirmButtonColor: 'lightgreen',
+            confirmButtonText: 'Proceed'
+        })
+
+        if (SwalAlert.isConfirmed) {
+            try {
+                const response = await fetch(`${import.meta.env.VITE_APP_API_URL}decline/friend-request`, {
                     method: 'POST',
                     credentials: 'include',
                     headers: {
                         'Content-Type': 'application/json'
                     },
                     body: JSON.stringify({
-                        id: id
+                        sender_id: id
                     })
                 })
 
@@ -50,20 +92,15 @@ const NewContact = () => {
                     toast.error(request.message || 'Something went wrong', {id: 'something-error'});
                     return;
                 }
-                toast.success('Request accepted successfully', {id: 'success'});
+
+                toast.success('Request has been deleted successfully', {id: 'success'});
                 fetchRequest();
             }
 
             catch (error) {
-                toast.error('Something went wrong', {id: 'something-error'});
+                toast.error('Something went wrong', {id: 'error'});
             }
         }
-    }
-
-    const declineRequest = (id: any) => {
-        if (!id) return;
-        console.log('id: ', id);
-        // function to decline request here
     }
 
     const [modal, setModal] = useState(false);
@@ -83,7 +120,9 @@ const NewContact = () => {
         }))
     }       
 
-    // validate if user exist
+    /**
+     * validate if user exist
+     */
     const [data, setData] = useState<userDataProp | null >(null);
     const submitAddUserRequest = async(e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
@@ -94,23 +133,14 @@ const NewContact = () => {
         }
 
         try {
-            const response = await fetch (`${import.meta.env.VITE_APP_API_URL}verify/user-existence`, {
-                method: 'POST',
-                credentials: 'include',
-                headers: {
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify(formData)
-            })
-
-            const request = await response.json();
-            if (!response.ok || request.success === false) {
-                toast.error(request.message || 'Something went wrong', {id: toastId});
-                setData(null);
-                return;
+            const request = await VerifyExistence(formData);
+            if (request.success === false) {
+                toast.error(request.message || "Something went wrong", {id: toastId});
+                return false;
             }
             setData(request.data);
-            toast.success('A uer has been found.', {id: toastId});
+            console.log(request.data);
+            toast.success('User has been found.', {id: toastId});
         }
 
         catch (error) {
@@ -124,20 +154,9 @@ const NewContact = () => {
         const toastId = toast.loading('Processing request...', {id: 'processing'});
         if (!userId) return;
         try {
-            const response = await fetch (`${import.meta.env.VITE_APP_API_URL}send/friend-request`, {
-                method: 'POST',
-                credentials: 'include',
-                headers: {
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify({
-                    userId: userId
-                })
-            })
-
-            const request = await response.json();
-            if (!response.ok || request.success === false) {
-                toast.error(request.message || 'Something went wrong', {id: toastId});
+            const request = await AddNewUser(userId);
+            if (request.success === false) {
+                toast.error(request.message || "Something went wrong", {id: toastId});
                 return;
             }
             toast.success("Friend request sent...", {id: toastId});
@@ -146,6 +165,7 @@ const NewContact = () => {
                 add_user_input: ''
             })
             setData(null);
+            console.log('Success');
         }
 
         catch (error) {
@@ -155,7 +175,8 @@ const NewContact = () => {
 
     interface FriendRequest {
         id: number;
-        fullname: string;
+        firstname: string;
+        lastname: string;
         email: string;
         avatar: string;
     }
@@ -164,7 +185,7 @@ const NewContact = () => {
     const [loading, setLoading] = useState(true);
     const fetchRequest =  useCallback(async () => {
         try {
-            const response = await fetch (`${import.meta.env.VITE_APP_API_URL}fetch/all-friend-request`, {
+            const response = await fetch (`${import.meta.env.VITE_APP_API_URL}friend/fetch/all-friend-request`, {
                 method: 'GET',
                 credentials: 'include',
                 headers: {
@@ -190,9 +211,22 @@ const NewContact = () => {
         }   
     }, [])
 
+    /**
+     * Hide written inputes when the modal is closed
+     */
+    const hideNewContactModal = () => {
+        setModal(false);
+        setFormData({
+            add_user_input: ''
+        });
+        setData(null);
+    }
+
     useEffect(() => {
         document.title = `Friend Request - ${import.meta.env.VITE_APP_NAME}`;
         fetchRequest();
+        setBackButton(true);
+        return () => setBackButton(false);
     }, [fetchRequest])
 
     if (loading) {
@@ -228,7 +262,7 @@ const NewContact = () => {
                         requestData.map((item) => (
                             <NewContactComponent 
                                 key={item.id}
-                                name={item.fullname}
+                                name={item.firstname + ' ' + item.lastname}
                                 avatar={item.avatar ? (
                                     import.meta.env.VITE_APP_PROFILE_AVATAR + item.avatar
                                 ): (
@@ -252,7 +286,7 @@ const NewContact = () => {
 
 
             {/* modal for adding a new user */}
-            <Modal show={modal} onHide={() => setModal(false)} centered>
+            <Modal show={modal} onHide={hideNewContactModal} centered>
                 <div className="py-5 px-2">
                     <form onSubmit={submitAddUserRequest}>
                         <Inputs
@@ -278,7 +312,7 @@ const NewContact = () => {
                                     )}
                                 </div>
                                 <div className="my-3" style={{ fontFamily: 'sans-serif' }}>
-                                    <p className="m-0">{data.fullname}</p>
+                                    <p className="m-0">{data.firstname + ' ' + data.lastname}</p>
                                     <small>{data.email}</small>
                                 </div>
                                 <div>

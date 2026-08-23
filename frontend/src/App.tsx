@@ -1,17 +1,19 @@
-import { Routes, Route } from 'react-router';
-import Welcome from './view/Welcome';
+import { Routes, Route } from 'react-router-dom';
+import Welcome from './components/layout/Welcome';
 import { IntroSpeed } from './view/welcome/IntroSpeed';
-import MobileOnlyOverlay from './view/MobileOnlyOverlay';
+import MobileOnlyOverlay from './components/layout/MobileOnlyOverlay';
 import { IntroConnect } from './view/welcome/IntroConnect';
 import { IntroGetStarted } from './view/welcome/IntroGetStarted';
-import AccountLayout from './view/Account';
+import AccountLayout from './components/layout/Account';
 import { Login } from './view/account/Login';
 import { Toaster } from 'sonner';
 import Register from './view/account/Register';
-import Dashboard from './view/auth/Dashboard';
-import { AuthLayout } from './view/authLayout';
+import Dashboard from './view/auth/dashboard';
+import { AuthLayout } from './components/layout/authLayout';
 import { ChatWindow } from './view/auth/chat/ChatWindow';
-import NewContact from './view/auth/contact/NewContact';
+import NewContact from './view/auth/contact/newContact';
+import Profile from './view/auth/profile';
+import ViewFriends from './view/auth/contact/viewFriends';
 
 const App = () => {
     return (
@@ -35,10 +37,12 @@ const App = () => {
                     <Route element={<Dashboard />} path='dashboard' />
                     <Route element={<ChatWindow />} path='chat-window' />
                     <Route element={<NewContact />} path='new-contact' />
+                    <Route element={<Profile />} path='profile' />
+                    <Route element={<ViewFriends />} path='view-friends' />
                 </Route>
             </Routes>
 
-            <Toaster richColors duration={2000} position='top-center' />
+            <Toaster duration={2000} position='top-center' />
         </>
     )
 }

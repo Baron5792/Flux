@@ -1,5 +1,5 @@
 import { NavLink, Outlet } from "react-router"
-import Logo from '../assets/images/logo/logo.png';
+import Logo from '../../assets/images/logo/logo.png';
 
 const AccountLayout = () => {
     return (
